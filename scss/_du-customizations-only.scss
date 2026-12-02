@@ -5497,6 +5497,24 @@ blockquote p {
     .cards-module .Left-card-alignment {
       justify-content: flex-start; } }
 
+  // Equal card heights without JavaScript. The row is already a flex
+  // container, so each column stretches to the row height; the card fills its
+  // column. Foundation Equalizer still sets an inline height on the cards, and
+  // it runs late because it waits for lazy-loaded images, so that height is
+  // ignored here. Cards stack below the large breakpoint and are left alone.
+  @media print, screen and (min-width: 64em) {
+    .cards-module > .row > .columns,
+    .cards-module > .row > .columns > div:not(.cards-module__content) {
+      display: flex;
+      flex-direction: column; }
+    .cards-module > .row > .columns > div:not(.cards-module__content),
+    .cards-module > .row > .columns > .cards-module__content,
+    .cards-module > .row > .columns > div > .cards-module__content {
+      flex: 1 1 auto; }
+    .cards-module > .row > .columns > .cards-module__content,
+    .cards-module > .row > .columns > div > .cards-module__content {
+      height: auto !important; } }
+
   @media screen and (max-width: 767px) {
     body.du-home.unit-site #main-content > div.cards-module.buffer-on-inner-row > div > div div > div.expanded {
       border-color: $light-gray-2;
